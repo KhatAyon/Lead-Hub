@@ -1,0 +1,48 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["lhr1"],
+  "functions": {
+    "src/app/api/cron/sequences/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/firestore-sync/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/worker/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/public/bot/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/webhooks/whatsapp/route.ts": {
+      "maxDuration": 30
+    }
+  },
+  "schedules": {
+    "nurture-sequences": {
+      "schedule": "*/15 7-19 * * *",
+      "timezone": "Africa/Accra",
+      "path": "/api/cron/sequences",
+      "requestMethod": "POST"
+    },
+    "firestore-sync": {
+      "schedule": "0 * * * *",
+      "timezone": "Africa/Accra",
+      "path": "/api/cron/firestore-sync",
+      "requestMethod": "POST"
+    },
+    "background-worker": {
+      "schedule": "*/15 * * * *",
+      "timezone": "Africa/Accra",
+      "path": "/api/cron/worker",
+      "requestMethod": "POST"
+    },
+    "weekly-analyst-report": {
+      "schedule": "0 7 * * 1",
+      "timezone": "Africa/Accra",
+      "path": "/api/cron/worker?run_weekly_report=true",
+      "requestMethod": "POST"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Supabase CLI configuration for honey-palace-leads
+project_id = "honey-palace-leads"
+
+[db]
+major_version = 15
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]

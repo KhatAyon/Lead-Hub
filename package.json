@@ -1,0 +1,43 @@
+{
+  "name": "honey-palace-leads",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "db:push": "npx --yes supabase db push --remote",
+    "db:seed": "npx --yes supabase db query --remote --file supabase/seed.sql",
+    "smoke": "node scripts/smoke.mjs",
+    "test:ai": "node --test scripts/gemini.test.mjs",
+    "sync:firestore": "node scripts/sync-firestore.ts",
+    "sync:firestore:dry": "node scripts/sync-firestore.ts --dry-run",
+    "qr:generate": "node scripts/generate-qr.ts",
+    "eval:bot": "node scripts/eval-bot.ts",
+    "check:env": "node scripts/check-env.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.47.0",
+    "firebase-admin": "^14.6.0",
+    "next": "^15.1.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
+  }
+}
